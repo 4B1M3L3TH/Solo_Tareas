@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Monarch v3.0</title>
+</head>
+<link rel="stylesheet" href="style.css">
+<script defer src="script.js"></script>
+<body>
+
+    <!-- APP CONTAINER -->
+    <div class="app-container">
+        
+        <!-- HEADER (Persistent) -->
+        <div class="header-rank">
+            <div class="rank-badge" id="rank-badge">E</div>
+            <div class="rank-info">
+                <div class="rank-title">EVALUACIÓN DE RANGO</div>
+                <div style="font-size: 1.2rem; color:white;">NIVEL <span id="level-val" style="color:var(--primary);">1</span></div>
+            </div>
+        </div>
+
+        <!-- TAB: STATUS (HOME) -->
+        <div id="tab-status" class="tab-content active">
+            <div class="status-grid">
+                <div class="stat-box"><span style="color:#aaa">FUERZA</span> <span id="str-val" class="val">10</span></div>
+                <div class="stat-box"><span style="color:#aaa">AGILIDAD</span> <span id="agi-val" class="val">10</span></div>
+                <div class="stat-box"><span style="color:#aaa">SENTIDO</span> <span id="sen-val" class="val">10</span></div>
+                <div class="stat-box"><span style="color:#aaa">VITALIDAD</span> <span id="vit-val" class="val">10</span></div>
+                <div class="gold-display">
+                    MONEDAS DE ORO: <span id="gold-val">0</span> 🪙
+                </div>
+            </div>
+
+            <div style="margin-bottom: 20px;">
+                <div style="display:flex; justify-content:space-between; font-size:0.8rem; color:#888;">
+                    <span>EXP</span>
+                    <span><span id="xp-current">0</span> / <span id="xp-max">100</span></span>
+                </div>
+                <div class="xp-wrapper"><div class="xp-fill" id="xp-bar"></div></div>
+            </div>
+
+            <h3 style="color:var(--primary); border-bottom:1px solid #333; padding-bottom:5px;">MISIONES DIARIAS</h3>
+            <div id="daily-list">
+                <!-- Javascript populates this -->
+            </div>
+            <div class="input-row" style="margin-top:20px;">
+                <input type="text" id="new-habit" placeholder="Nueva Misión Diaria...">
+                <button onclick="addHabit()">+</button>
+            </div>
+        </div>
+
+        <!-- TAB: DUNGEON (BOSSES) -->
+        <div id="tab-dungeon" class="tab-content">
+            <h3 style="color:var(--danger); text-align:center; text-shadow: 0 0 10px var(--danger);">MAZMORRAS INSTANTÁNEAS</h3>
+            <p style="font-size:0.8rem; color:#888; text-align:center; margin-bottom:20px;">
+                Tareas de alta dificultad. Complétalas una vez para obtener grandes recompensas. Cuidado: no falles.
+            </p>
+            
+            <div id="dungeon-list">
+                <!-- Javascript populates this -->
+            </div>
+
+            <div class="input-row" style="border-top:1px solid #333; padding-top:20px;">
+                <input type="text" id="boss-name" placeholder="Tarea del Jefe (ej: Correr 10km)">
+                <button class="btn-danger" onclick="addBoss()">CREAR</button>
+            </div>
+        </div>
+
+        <!-- TAB: SHOP -->
+        <div id="tab-shop" class="tab-content">
+            <h3 style="color:var(--gold); text-align:center; text-shadow: 0 0 10px var(--gold);">TIENDA DEL SISTEMA</h3>
+            <p style="font-size:0.8rem; color:#888; text-align:center; margin-bottom:20px;">
+                Intercambia tu oro por recompensas reales.
+            </p>
+
+            <div class="shop-grid" id="shop-list">
+                <!-- Shop items go here -->
+            </div>
+
+            <div class="input-row" style="margin-top:30px; border-top:1px solid #333; padding-top:10px;">
+                <input type="text" id="shop-name" placeholder="Recompensa (ej: Pizza)">
+                <input type="number" id="shop-cost" placeholder="Precio" style="width: 80px; flex:none;">
+                <button style="border-color:var(--gold); color:var(--gold);" onclick="addShopItem()">+</button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- NAVIGATION BAR -->
+    <div class="nav-bar">
+        <div class="nav-item active" onclick="switchTab('status', this)">
+            <span class="nav-icon">📊</span>
+            ESTADO
+        </div>
+        <div class="nav-item" onclick="switchTab('dungeon', this)">
+            <span class="nav-icon">👹</span>
+            MAZMORRA
+        </div>
+        <div class="nav-item" onclick="switchTab('shop', this)">
+            <span class="nav-icon">🛒</span>
+            TIENDA
+        </div>
+    </div>
+
+    <!-- POPUP MODAL -->
+    <div class="modal" id="sys-modal" onclick="closeModal(event)">
+        <div class="modal-box">
+            <h2 id="modal-title" style="color:var(--primary); text-shadow:0 0 10px var(--primary);">ALERTA</h2>
+            <p id="modal-msg">Mensaje del sistema.</p>
+            <button onclick="document.getElementById('sys-modal').style.display='none'" style="width:100%; margin-top:20px;">CERRAR</button>
+        </div>
+    </div>
+</body>
+</html>
